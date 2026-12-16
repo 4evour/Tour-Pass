@@ -8,7 +8,7 @@
 ![output](https://img.shields.io/badge/output-single%20HTML-bb4a2e)
 ![deploy](https://img.shields.io/badge/deploy-none-8a7f6a)
 
-**⬇ [下载 tourpass.md](https://github.com/4evour/Tour-Pass/raw/main/tourpass.md)**　·　[看泉州示例](./examples/quanzhou-3day.html)
+**⬇ [下载 tourpass.md](https://github.com/4evour/Tour-Pass/releases/latest/download/tourpass.md)**　·　[看泉州示例](./examples/quanzhou-3day.html)　·　[Releases](https://github.com/4evour/Tour-Pass/releases)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 ## 30 秒上手
 
-**① 下载提示词**：点上面的「下载 tourpass.md」；不能传文件的话，打开文件全选复制也可以。
+**① 下载提示词**：点上面的「下载 tourpass.md」；不能传文件的话，[打开文件](./tourpass.md)后全选复制也可以。
 
 **② 发给 AI**：把 `tourpass.md` 和下面这句话一起发给豆包、DeepSeek、ChatGPT 或 Gemini：
 
