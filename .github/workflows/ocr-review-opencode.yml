@@ -79,6 +79,9 @@ jobs:
           llm_auth_token: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
           llm_model: deepseek-v4.1-flash
           llm_use_anthropic: 'false'
+          # OpenCode Go rejects requests without this routing header. Keep it stable per PR
+          # so the action's checkpoint fingerprint does not change on every run.
+          llm_extra_headers: "x-opencode-session=ocr-${{ github.repository_id }}-${{ github.event.pull_request.number || github.event.issue.number }}"
           language: Chinese
           base_ref: ${{ steps.pr-context.outputs.base_ref }}
           head_sha: ${{ steps.pr-context.outputs.head_sha }}
