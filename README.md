@@ -2,29 +2,39 @@
 
 # 🧭 Tour Pass
 
-**一份提示词，一本好看的旅行手册。**
+**把 AI 的旅行攻略，变成一本能打开、能打印的手册。**
 
 ![version](https://img.shields.io/badge/version-v0.3-1d4a3d)
 ![output](https://img.shields.io/badge/output-single%20HTML-bb4a2e)
 ![deploy](https://img.shields.io/badge/deploy-none-8a7f6a)
 
-[![Tour Pass 泉州三日示例封面](./examples/screenshots/quanzhou-cover.png)](./examples/quanzhou-3day.html)
-
-[打开示例](./examples/quanzhou-3day.html) · [A4 PDF](./examples/quanzhou-3day.pdf) · [桌面截图](./examples/screenshots/quanzhou-desktop.png) · [手机截图](./examples/screenshots/quanzhou-mobile.png)
+**⬇ [下载 tourpass.md](https://github.com/4evour/Tour-Pass/raw/main/tourpass.md)**　·　[看泉州示例](./examples/quanzhou-3day.html)
 
 </div>
 
-## 怎么用
+## 它是什么？
 
-```text
-tourpass.md  +  一句旅行想法   →   任意 AI   →   城市+天数.html
-```
+一份**给 AI 的旅行手册排版提示词**。像把一份旅行攻略交给一位懂排版的设计师：内容由 AI 写，版式由提示词固定。
 
-1. 把 [`tourpass.md`](./tourpass.md) 发给 AI（豆包、DeepSeek、ChatGPT、Gemini 都可以）。
-2. 说清目的地和天数，比如「泉州三日，两个人，喜欢古城和寺庙，慢一点」。
-3. 保存返回的 `.html`，双击打开；`Ctrl+P` 可打印成 A4。
+不用安装 App，不用部署，不用 API Key。把 [`tourpass.md`](./tourpass.md) 和你的旅行想法一起发给 AI，它会返回一个 `.html` 文件；用浏览器打开，就是一份排好版的手册，按 `Ctrl+P` 可打印成 A4。
 
-> **Codex / Claude Code**：把 [`SKILL.md`](./skill/tour-pass-itinerary/SKILL.md) 放进 skills 目录，直接说需求即可。
+## 30 秒上手
+
+**① 下载提示词**：点上面的「下载 tourpass.md」；不能传文件的话，打开文件全选复制也可以。
+
+**② 发给 AI**：把 `tourpass.md` 和下面这句话一起发给豆包、DeepSeek、ChatGPT 或 Gemini：
+
+> 请严格按照这份 Tour Pass 提示词，为我做一份旅行手册：泉州三日，两个人，朋友出行，喜欢古城和寺庙，节奏慢一点。请直接给我可下载的 `.html` 文件。
+
+**③ 打开结果**：保存 AI 返回的 `.html`，双击用浏览器打开；`Ctrl+P` 即可打印成 A4。换目的地，只要改第 ② 步里那句话。
+
+> Codex / Claude Code：把 [`SKILL.md`](./skill/tour-pass-itinerary/SKILL.md) 放进 skills 目录，直接说需求。
+
+## 成品预览
+
+[![Tour Pass 泉州三日示例封面](./examples/screenshots/quanzhou-cover.png)](./examples/quanzhou-3day.html)
+
+[打开 HTML](./examples/quanzhou-3day.html) · [A4 PDF](./examples/quanzhou-3day.pdf) · [桌面截图](./examples/screenshots/quanzhou-desktop.png) · [手机截图](./examples/screenshots/quanzhou-mobile.png)
 
 ## 手册里有什么
 
@@ -46,7 +56,7 @@ tourpass.md  +  一句旅行想法   →   任意 AI   →   城市+天数.html
 
 `tourpass.md` 与 `SKILL.md` 内容相同，改一份要同步另一份。
 
-## 设计
+## 设计约束
 
 | 约束 | 规则 |
 |---|---|
@@ -55,10 +65,13 @@ tourpass.md  +  一句旅行想法   →   任意 AI   →   城市+天数.html
 | **图片宁缺毋滥** | 只放联网核实过的真实照片；缺图不留空框 |
 | **单文件交付** | 只交付一个 `.html`，不贴进聊天，不降级成纯文本 |
 
-> ✅ **v0.3 试跑**：4 个隔离工作区（泉州 ×2 / 成都四日 / 西安三日）+ Gemini 网页版泉州一份；5 份产出的 `<style>` / `<script>` 与模板逐字节一致。示例 390 / 1280 无横向溢出，A4 为 9 页。
+<details>
+<summary>已验证、边界与旧版归档</summary>
 
-<sub>**边界**：开放时间、票价、预约以官方为准 · 图片是外链，失效自动隐藏 · 不提供实时预订或比价</sub>
+**已验证**：v0.3 在 4 个隔离工作区试跑（泉州 ×2 / 成都四日 / 西安三日），并对照一份 Gemini 网页版产出；5 份产出的 `<style>` / `<script>` 与模板逐字节一致。示例 390 / 1280 无横向溢出，A4 为 9 页。
 
----
+**边界**：开放时间、票价、预约以官方为准 · 图片是外链，失效自动隐藏 · 不提供实时预订或比价。
 
-<sub>旧版行程规划器（Python / FastAPI / 多 Agent）已归档 → [tag](https://github.com/4evour/Tour-Pass/tree/legacy-planner-before-prompt-pivot-20261216) · [archive 分支](https://github.com/4evour/Tour-Pass/tree/archive/legacy-planner-20261216)</sub>
+**旧版归档**：原行程规划器（Python / FastAPI / 多 Agent）→ [tag](https://github.com/4evour/Tour-Pass/tree/legacy-planner-before-prompt-pivot-20261216) · [archive 分支](https://github.com/4evour/Tour-Pass/tree/archive/legacy-planner-20261216)
+
+</details>
