@@ -35,7 +35,7 @@
 
 [打开 HTML](./examples/quanzhou-3day.html) · [A4 PDF](./examples/quanzhou-3day.pdf) · [桌面截图](./examples/screenshots/quanzhou-desktop.png) · [手机截图](./examples/screenshots/quanzhou-mobile.png)
 
-> 示例是实际生成的 v0.4 样张（版式与 v0.6 相同，未手工补图）；v0.6 的实测见下方「已验证」。
+> 示例是实际生成的 v0.4 样张（版式与 v0.6 相同，未手工补图）。
 
 ## 30 秒上手
 
