@@ -3,7 +3,7 @@ name: tour-pass-itinerary
 description: Tour Pass 行程排版：当用户想规划一趟旅行、美化已有行程、或要一份好看/可打印的旅行手册时使用。把旅行需求或已有行程排成美观的 Tour Pass HTML 手册（单个 HTML 文件，手机/桌面/打印通用）。上传本文件给任意 AI，然后直接说你想去哪、玩几天。
 ---
 
-# Tour Pass · 行程排版手册 v0.3
+# Tour Pass · 行程排版手册 v0.4
 
 **用户怎么用**：把这份文件传给任意 AI 聊天工具（豆包、DeepSeek、ChatGPT……），然后直接说你的旅行想法，例如：
 
@@ -30,7 +30,12 @@ AI 会直接给你一份可下载的 `.html` 文件，双击用浏览器打开�
 5. **好读、有画面**：每站 1–2 句具体的描述（看到什么、怎么逛、吃什么），不要「值得一去」「不容错过」这类空话。每天的标题要点出当天的主线，有一点个性；标题较长时，在逗号后加一个 `<br>` 断行（照示例的写法），最多两行、每行不超过 10 个汉字。
 6. **语言跟随用户**：正文用用户的语言；界面小标签（吃 / 游 / 住 / 行 / 歇）保持中文。
 7. **用户已有行程时**：以他给的内容为准，不要擅自增删地点；只做顺序整理、补时间与简短描述，缺失项合理留白。
-8. **输出前自检**：没有 `{{` 残留；DAY 编号从 01 连续到 N，`id="day-N"` 与行程一览的 `#day-N` 一一对应；每个 `.stop` 都有 `.stop-time`、`.rail`、`.stop-body`（含带 `.kind` 的 `<h3>`）；每个有具体地名的 `.stop` 都有 `.stop-links` 地图链接（URL 里的 `&` 写成 `&amp;`）；每天都有一个 `details.plan-b`；`details.day` 带 `open`、`id="day-N"`，里面先 `summary.day-summary` 再 `div.day-body`；标签成对闭合；封面 `{{DURATION}}` 与天数一致；封面 `<img>` 有 alt 和 `onerror`（不加 figcaption）；每日主图、美食图还有一句短 `figcaption`，图注里不写作者/许可；图片 URL 不是照抄示例的；没有图的地方不留空 `<figure>` 或 `{{COVER_PHOTO}}`。
+8. **输出前自检**：没有 `{{` 残留；DAY 编号从 01 连续到 N，`id="day-N"` 与行程一览的 `#day-N` 一一对应；每个 `.stop` 都有 `.stop-time`、`.rail`、`.stop-body`（含带 `.kind` 的 `<h3>`）；每个有具体地名的 `.stop` 都有 `.stop-links` 地图链接（URL 里的 `&` 写成 `&amp;`）；每天都有一个 `details.plan-b`；`details.day` 带 `open`、`id="day-N"`，里面先 `summary.day-summary` 再 `div.day-body`；标签成对闭合；封面 `{{DURATION}}` 与天数一致；封面 `<img>` 有 alt 和 `onerror`（不加 figcaption）；每日主图、美食图还有一句短 `figcaption`，图注里不写作者/许可；图片 URL 不是照抄示例的；没有图的地方不留空 `<figure>` 或 `{{COVER_PHOTO}}`；`nav.day-tabs` 保持空、底部按天查看脚本原样保留。
+9. **速度预算：先完成，再完美**。用户要的是一份可用的手册，不是一次 QA 工程。
+   - 能一次搜索 / 批量验证的，不拆成多次；找资料、找图都是「够用就停」。整次生成尽量控制在 **30 次工具调用以内**（如果你的环境有工具计数）。不要为了凑满内容无限查证。
+   - **不要运行浏览器、截图、写 HTML 校验/验证脚本或生成器**；完成后只按第 8 条静态目检一遍。
+   - **不要逐张 `read_image`、不要下载图片、不要转 base64**。只在搜索结果标题 / 简介无法判断时，最多打开 1 张候选图。
+   - 单次请求超时 / 429 就停止这个来源；同一张图最多尝试 2 次，失败就删掉对应 `<figure>`。**图片链接来自 `Special:FilePath` 或官方页面正文时可直接采用，不必逐个 HEAD**；确实要检查时用约 8 秒短超时，一个失败就停，不要循环等。不确定的开放、票价、预约直接写「出发前查」。
 
 ### 占位符速查
 
@@ -112,8 +117,9 @@ AI 会直接给你一份可下载的 `.html` 文件，双击用浏览器打开�
 
 **找图与版权**
 
-- 必须真的用联网工具搜图并确认：URL 是可直接打开的图片地址（https），实际请求返回 200、`Content-Type` 是 `image/*`；画面拍的就是那个地点 / 那道菜。不要同名异地、不要 AI 生图冒充实景、不要带大字水印，来源不明的不要。没有联网工具或找不到就不放。
-- 优先 Wikimedia Commons 或官方文旅 / 景区网站的照片；来源存疑、带明显水印、AI 生图冒充实景的都不要。**绝不凭记忆编 URL，绝不照抄下面示例的图片地址。**
+- **一次搜、快选图**：用一次 `web_search` 搜（如 `城市 景点 site:commons.wikimedia.org`）或看官方文旅页；从标题 / 文件名里挑那个地点或那道菜明显对应的 1 张。**不要调用 Wikimedia API**；Wikimedia 图片直接用 `https://commons.wikimedia.org/wiki/Special:FilePath/<文件名>?width=800`。一次搜索可以找多个候选；凑够 3–5 张就停，不为补满继续搜。
+- 只判断标题和简介，**不下载、不逐张 `read_image`**；拿不准就跳过。不要同名异地、不要 AI 生图冒充实景、带明显水印或来源不明的不要。没有联网工具或找不到就不放。
+- URL 来自 Wikimedia `Special:FilePath` 或官方文旅页面正文时**可直接采用，不必再逐个发请求验证**；拿不准的 URL 才做一次约 8 秒的快速检查，失败 / 429 / 超时立即跳过，不循环等待。**绝不凭记忆编 URL，绝不照抄下面示例的图片地址。**
 - 外链，不内嵌：不要 `data:` / base64，不要下载。每个 `<img>` 都带 `loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"`。
 
 **写法**
@@ -264,6 +270,8 @@ AI 会直接给你一份可下载的 `.html` 文件，双击用浏览器打开�
 
 把上面的 DAY 区块照抄 N 份（N = 天数），依次改 `id="day-1"…"day-N"`、`.day-num`、`DAY 01…`、日期、标题、时间轴、`.day-foot`、`.plan-b`、`.stop-facts` 与 `.stop-links`，然后用它们替换掉 `{{DAY_SECTIONS}}` 这一行。最终 HTML 里不要保留这些讲解文字。
 
+模板中的 `<nav class="day-tabs" aria-label="按天查看"></nav>` 保持空着、原样保留。底部脚本会在浏览器里自动生成「全部 / DAY 01 / DAY 02 …」按钮；点某天只显示当天，点「全部」恢复，打印时仍输出全部。你不需要手写这些按钮。
+
 ### 写得好是什么样（以这份泉州三日为水准）
 
 - 封面主标题：`一城烟火<br>半部海丝` —— 两行各 4 字，有画面、有气质。
@@ -369,8 +377,17 @@ figure.stop-photo figcaption{text-align:left}
 .gi-title{font-family:var(--serif);font-size:1.02rem;line-height:1.5}
 .gi-go{font-family:Georgia,serif;font-size:1rem;color:var(--gold)}
 
+/* ---------- 按天查看 ---------- */
+.day-tabs{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:6px;margin:22px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(250,247,239,.94);backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none;box-shadow:0 6px 18px rgba(30,45,39,.06)}
+.day-tabs::-webkit-scrollbar{display:none}
+.day-tabs button{appearance:none;border:0;border-radius:999px;background:transparent;padding:5px 12px;font:600 .72rem/1.5 var(--sans);letter-spacing:.08em;color:var(--muted);white-space:nowrap;cursor:pointer}
+.day-tabs button:hover{color:var(--green)}
+.day-tabs button[aria-pressed="true"]{background:var(--green);color:#fff8e9}
+.day-tabs button[aria-pressed="true"]:hover{color:#fff8e9}
+details.day[hidden]{display:none}
+
 /* ---------- 每日 ---------- */
-.day{position:relative;margin-top:52px;padding-top:40px;border-top:1px solid var(--line)}
+.day{position:relative;scroll-margin-top:76px;margin-top:52px;padding-top:40px;border-top:1px solid var(--line)}
 .day-head{position:relative;padding-right:74px;margin-bottom:20px}
 .day-num{position:absolute;right:0;top:-16px;font-family:Georgia,serif;font-size:4.6rem;line-height:1;font-weight:700;
   letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--line);user-select:none}
@@ -463,6 +480,9 @@ details > summary:hover .fold-pill{background:var(--green);border-color:var(--gr
 @media(max-width:560px){
   .cover-inner{padding:22px 18px 36px}
   figure.cover-photo img{object-position:24% 48%}
+  .day-tabs{top:6px;margin-top:16px;padding:7px 8px;gap:4px}
+  .day-tabs button{padding:5px 10px;font-size:.68rem}
+  .day{scroll-margin-top:66px}
   .cover-title,.cover-sub{padding-right:0}
   .kicker{margin-top:36px;letter-spacing:.22em}
   .seal{display:none}
@@ -501,6 +521,8 @@ details > summary:hover .fold-pill{background:var(--green);border-color:var(--gr
   .hop{break-after:avoid}
   .day-foot{break-before:avoid}
   .fold-pill{display:none}
+  .day-tabs{display:none}
+  details.day[hidden]{display:block!important}
   figure.day-photo,figure.stop-photo{margin:3mm auto;break-inside:avoid}
   figure.day-photo figcaption,figure.stop-photo figcaption{padding-top:1mm;font-size:7.5pt}
   .notes{margin-top:6mm}
@@ -551,6 +573,8 @@ details > summary:hover .fold-pill{background:var(--green);border-color:var(--gr
     </ol>
   </section>
 
+  <nav class="day-tabs" aria-label="按天查看"></nav>
+
 {{DAY_SECTIONS}}
 
   <section class="notes">
@@ -570,8 +594,34 @@ details > summary:hover .fold-pill{background:var(--green);border-color:var(--gr
 
 </main>
 <script>
-addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+addEventListener("beforeprint",function(){
+  document.querySelectorAll("details").forEach(function(d){d.open=true});
+  document.querySelectorAll("details.day[hidden]").forEach(function(d){d.hidden=false});
+  document.querySelectorAll(".day-tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.textContent==="全部"?"true":"false")});
+});
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){var f=t.closest("figure");if(f)f.remove()}},true);
+(function(){
+  var days=Array.prototype.slice.call(document.querySelectorAll("details.day"));
+  var nav=document.querySelector(".day-tabs");
+  if(!nav||!days.length)return;
+  function setDay(index){
+    days.forEach(function(d,i){d.hidden=index>=0&&i!==index});
+    Array.prototype.forEach.call(nav.children,function(b,i){b.setAttribute("aria-pressed",String(i-1===index))});
+    if(index>=0)days[index].scrollIntoView();
+  }
+  var all=document.createElement("button");
+  all.type="button";all.textContent="全部";all.setAttribute("aria-pressed","true");
+  all.addEventListener("click",function(){setDay(-1)});
+  nav.appendChild(all);
+  days.forEach(function(d,i){
+    var num=d.querySelector(".day-num");
+    var b=document.createElement("button");
+    b.type="button";b.textContent="DAY "+((num&&num.textContent.trim())||("0"+(i+1)).slice(-2));
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){setDay(i)});
+    nav.appendChild(b);
+  });
+})();
 </script>
 </body>
 </html>

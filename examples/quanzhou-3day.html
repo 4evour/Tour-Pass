@@ -87,8 +87,17 @@ figure.stop-photo figcaption{text-align:left}
 .gi-title{font-family:var(--serif);font-size:1.02rem;line-height:1.5}
 .gi-go{font-family:Georgia,serif;font-size:1rem;color:var(--gold)}
 
+/* ---------- 按天查看 ---------- */
+.day-tabs{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:6px;margin:22px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(250,247,239,.94);backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none;box-shadow:0 6px 18px rgba(30,45,39,.06)}
+.day-tabs::-webkit-scrollbar{display:none}
+.day-tabs button{appearance:none;border:0;border-radius:999px;background:transparent;padding:5px 12px;font:600 .72rem/1.5 var(--sans);letter-spacing:.08em;color:var(--muted);white-space:nowrap;cursor:pointer}
+.day-tabs button:hover{color:var(--green)}
+.day-tabs button[aria-pressed="true"]{background:var(--green);color:#fff8e9}
+.day-tabs button[aria-pressed="true"]:hover{color:#fff8e9}
+details.day[hidden]{display:none}
+
 /* ---------- 每日 ---------- */
-.day{position:relative;margin-top:52px;padding-top:40px;border-top:1px solid var(--line)}
+.day{position:relative;scroll-margin-top:76px;margin-top:52px;padding-top:40px;border-top:1px solid var(--line)}
 .day-head{position:relative;padding-right:74px;margin-bottom:20px}
 .day-num{position:absolute;right:0;top:-16px;font-family:Georgia,serif;font-size:4.6rem;line-height:1;font-weight:700;
   letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--line);user-select:none}
@@ -181,6 +190,9 @@ details > summary:hover .fold-pill{background:var(--green);border-color:var(--gr
 @media(max-width:560px){
   .cover-inner{padding:22px 18px 36px}
   figure.cover-photo img{object-position:24% 48%}
+  .day-tabs{top:6px;margin-top:16px;padding:7px 8px;gap:4px}
+  .day-tabs button{padding:5px 10px;font-size:.68rem}
+  .day{scroll-margin-top:66px}
   .cover-title,.cover-sub{padding-right:0}
   .kicker{margin-top:36px;letter-spacing:.22em}
   .seal{display:none}
@@ -219,6 +231,8 @@ details > summary:hover .fold-pill{background:var(--green);border-color:var(--gr
   .hop{break-after:avoid}
   .day-foot{break-before:avoid}
   .fold-pill{display:none}
+  .day-tabs{display:none}
+  details.day[hidden]{display:block!important}
   figure.day-photo,figure.stop-photo{margin:3mm auto;break-inside:avoid}
   figure.day-photo figcaption,figure.stop-photo figcaption{padding-top:1mm;font-size:7.5pt}
   .notes{margin-top:6mm}
@@ -272,6 +286,8 @@ details > summary:hover .fold-pill{background:var(--green);border-color:var(--gr
       <li><a href="#day-3"><span class="gi-num">03</span><span class="gi-date">10.18</span><span class="gi-title">清源山与老君岩</span><span class="gi-go">→</span></a></li>
     </ol>
   </section>
+
+  <nav class="day-tabs" aria-label="按天查看"></nav>
 
   <details class="day" id="day-1" open>
     <summary class="day-summary">
@@ -602,7 +618,34 @@ details > summary:hover .fold-pill{background:var(--green);border-color:var(--gr
 
 </main>
 <script>
-addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+addEventListener("beforeprint",function(){
+  document.querySelectorAll("details").forEach(function(d){d.open=true});
+  document.querySelectorAll("details.day[hidden]").forEach(function(d){d.hidden=false});
+  document.querySelectorAll(".day-tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.textContent==="全部"?"true":"false")});
+});
+document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){var f=t.closest("figure");if(f)f.remove()}},true);
+(function(){
+  var days=Array.prototype.slice.call(document.querySelectorAll("details.day"));
+  var nav=document.querySelector(".day-tabs");
+  if(!nav||!days.length)return;
+  function setDay(index){
+    days.forEach(function(d,i){d.hidden=index>=0&&i!==index});
+    Array.prototype.forEach.call(nav.children,function(b,i){b.setAttribute("aria-pressed",String(i-1===index))});
+    if(index>=0)days[index].scrollIntoView();
+  }
+  var all=document.createElement("button");
+  all.type="button";all.textContent="全部";all.setAttribute("aria-pressed","true");
+  all.addEventListener("click",function(){setDay(-1)});
+  nav.appendChild(all);
+  days.forEach(function(d,i){
+    var num=d.querySelector(".day-num");
+    var b=document.createElement("button");
+    b.type="button";b.textContent="DAY "+((num&&num.textContent.trim())||("0"+(i+1)).slice(-2));
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){setDay(i)});
+    nav.appendChild(b);
+  });
+})();
 </script>
 </body>
 </html>
