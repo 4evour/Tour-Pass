@@ -90,14 +90,3 @@
 | [`DEVELOPMENT.md`](./DEVELOPMENT.md) | 维护者内部：需求去向、验收口径与版本方向（**不要和 `tourpass.md` 一起上传**） |
 
 `tourpass.md` 与 `SKILL.md` 内容相同，改一份要同步另一份。
-
-<details>
-<summary>已验证、边界与旧版归档</summary>
-
-**已验证**：v0.6 收紧规则后，在两个全新隔离工作区复测 —— **3 天**：12.1 分钟 / 20 站 / 12 张图（全部加载）/ 4,224 汉字 / 开放具体 7/9；**5 天**：9.7 分钟 / 36 站 / 20 张图（全部加载）/ 6,173 汉字 / 开放具体 11/16。两组都从 **2026-12-17** 起排、按冬季写，日期/季节与临时闭馆信息入稿；`<style>` / `<script>` 与模板逐字节一致，390 / 1280 无横向溢出，按天查看与完整打印通过。规则 8 自检会核对封面/主图横向且 ≥800×500、小图 ≥600px 宽。示例 A4 为 9 页；v0.3 的 4 个隔离工作区（泉州 ×2 / 成都四日 / 西安三日）加 1 份 Gemini 网页版产出对照亦留档。
-
-**边界**：开放时间、票价、预约以官方为准 · 图片是外链，失效自动隐藏 · 不提供实时预订或比价。
-
-**旧版归档**：原行程规划器（Python / FastAPI / 多 Agent）→ [tag](https://github.com/4evour/Tour-Pass/tree/legacy-planner-before-prompt-pivot-20261216) · [archive 分支](https://github.com/4evour/Tour-Pass/tree/archive/legacy-planner-20261216)
-
-</details>
