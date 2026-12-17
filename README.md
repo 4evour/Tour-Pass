@@ -4,7 +4,7 @@
 
 **把 AI 的旅行攻略，变成一本能打开、能打印的手册。**
 
-![version](https://img.shields.io/badge/version-v0.4-1d4a3d)
+![version](https://img.shields.io/badge/version-v0.5-1d4a3d)
 ![output](https://img.shields.io/badge/output-single%20HTML-bb4a2e)
 ![deploy](https://img.shields.io/badge/deploy-none-8a7f6a)
 
@@ -38,6 +38,8 @@
 
 [打开 HTML](./examples/quanzhou-3day.html) · [A4 PDF](./examples/quanzhou-3day.pdf) · [桌面截图](./examples/screenshots/quanzhou-desktop.png) · [手机截图](./examples/screenshots/quanzhou-mobile.png)
 
+> 示例仍是 v0.4 样张（版式与 v0.5 相同，未手工补图）；v0.5 的多图与质量实测见下方「已验证」。
+
 ## 手册里有什么
 
 | 模块 | 得到什么 |
@@ -45,8 +47,8 @@
 | 🖼 **封面** | 深绿底 + 大标题；有图时全幅实景，渐变过渡到文字区 |
 | 🕰 **时间轴** | 每站的时间、停留与交通；附「地址 / 开放 / 门票 / 预约」和高德地图入口 |
 | 🗂 **按天查看** | 顶部自动生成「全部 / DAY 01…」按钮；点一天只看当天，回到「全部」恢复；打印仍输出全部 |
-| 📌 **折叠与备选方案** | 点每日标题即可收起；每天末尾列出下雨、太累、闭馆排队时怎么改 |
-| 📷 **照片** | 联网 AI 自己找图：封面大图、每日主图、美食小图；找不到就不放，失败自动隐藏 |
+| 📌 **折叠与备选方案** | 点每日标题即可收起；每天末尾 4 条，覆盖下雨、太累、闭馆排队和另一个真实场景 |
+| 📷 **照片** | 联网 AI 自己找图：封面大图、每日主图、每天 2–4 张景点/美食小图；3 天 8–12 张、5 天 14–20 张；找不到就不放，失败自动隐藏 |
 | 🖨 **打印** | 手机 / 桌面自适应，A4 排版；打印前自动展开折叠区并恢复全部天 |
 
 ## 仓库
@@ -56,6 +58,7 @@
 | [`tourpass.md`](./tourpass.md) | 主文件：规则 + HTML 模板 + 占位符 + 完整的 DAY 示例 |
 | [`skill/tour-pass-itinerary/SKILL.md`](./skill/tour-pass-itinerary/SKILL.md) | 同内容的 skill 版本，供 Codex / Claude Code 使用 |
 | [`examples/`](./examples) | 泉州三日示例：[HTML](./examples/quanzhou-3day.html) · [PDF](./examples/quanzhou-3day.pdf) · [说明](./examples/README.md) · [截图](./examples/screenshots) |
+| [`DEVELOPMENT.md`](./DEVELOPMENT.md) | 维护者内部：需求去向、验收口径与版本方向（**不要和 `tourpass.md` 一起上传**） |
 
 `tourpass.md` 与 `SKILL.md` 内容相同，改一份要同步另一份。
 
@@ -72,7 +75,7 @@
 <details>
 <summary>已验证、边界与旧版归档</summary>
 
-**已验证**：v0.4 两轮泉州隔离试跑从 **10.2 分钟 / 37 步**降到 **5.4 分钟 / 18 步 / 4 张图片**（v0.3 为 62–79 步）；产出 `<style>` / `<script>` 与模板逐字节一致，4 张图实际加载，390 / 1280 无横向溢出，按天查看与单天状态下的完整打印通过。示例 A4 为 9 页。v0.3 的 4 个隔离工作区（泉州 ×2 / 成都四日 / 西安三日）加 1 份 Gemini 网页版产出对照亦留档。
+**已验证**：v0.5 同题泉州隔离终测 **9.5 分钟 / 44 步 / 24 站**，**12 张不重复图片**（封面 + 3 每日主图 + 8 景点/美食小图，其中 4 张美食），可见正文 4,545 汉字、22 条事实条、每天 4 条 Plan B。12 张图全部在 Edge 加载，390 / 1280 无横向溢出，按天查看与单天状态下的完整打印通过，`<style>` / `<script>` 与模板逐字节一致。示例 A4 为 9 页。v0.3 的 4 个隔离工作区（泉州 ×2 / 成都四日 / 西安三日）加 1 份 Gemini 网页版产出对照亦留档。
 
 **边界**：开放时间、票价、预约以官方为准 · 图片是外链，失效自动隐藏 · 不提供实时预订或比价。
 
